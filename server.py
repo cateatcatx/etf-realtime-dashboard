@@ -50,6 +50,7 @@ PAIRS = [
         "stockCode": "005930",
         "stockLabel": "005930.KS",
         "stockName": "Samsung Electronics",
+        "useNxt": True,
     },
 ]
 
