@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>2x ETF 实时溢价监控</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="masthead">
+        <div class="brand">
+          <h1>2x ETF 实时溢价监控</h1>
+          <p class="sub">官方 NAV 优先 · 缺失日按正股×2 实时估算</p>
+        </div>
+        <div class="header-meta">
+          <div class="meta-chip">
+            <span>KRW/HKD</span>
+            <strong id="fxRate">--</strong>
+            <em id="fxTime">--</em>
+          </div>
+          <div class="meta-chip">
+            <span>明细起始</span>
+            <strong id="startDate">--</strong>
+            <em>&nbsp;</em>
+          </div>
+          <div class="meta-chip status-chip">
+            <span>状态 <i class="dot" id="statusDot"></i></span>
+            <strong id="status">初始化</strong>
+            <em id="generatedAt">--</em>
+          </div>
+        </div>
+      </header>
+
+      <section class="pair-grid" id="pairGrid" aria-label="实时溢价率"></section>
+
+      <section class="card adr-card" id="adrPanel" aria-label="海力士 ADR 溢折价">
+        <div class="adr-main">
+          <div class="adr-title">
+            <p class="k">SK海力士 ADR ↔ 韩国正股</p>
+            <h2 id="adrSymbol">SKHYV / 000660.KS</h2>
+            <p class="adr-note" id="adrNote">等待 ADR 行情</p>
+          </div>
+          <div class="adr-score">
+            <span>ADR 溢/折价率</span>
+            <div class="score big" id="adrPremium">--</div>
+          </div>
+        </div>
+        <div class="chips adr-chips">
+          <div class="chip"><span>ADR 现价</span><strong id="adrPrice">--</strong></div>
+          <div class="chip"><span>折算理论价</span><strong id="adrFairPrice">--</strong></div>
+          <div class="chip"><span>韩国正股</span><strong id="adrStockPrice">--</strong></div>
+          <div class="chip"><span>换算比例</span><strong id="adrRatio">--</strong></div>
+          <div class="chip"><span>USD/KRW</span><strong id="adrFx">--</strong></div>
+          <div class="chip"><span>ADR 行情时间</span><strong id="adrTime">--</strong></div>
+        </div>
+      </section>
+
+      <section class="card table-card">
+        <div class="table-head">
+          <h2>最近 7 天溢价率明细</h2>
+          <div class="tabs" id="tabs"></div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>日期</th>
+                <th>类型</th>
+                <th>ETF价格</th>
+                <th>NAV(HKD)</th>
+                <th>正股当日×2</th>
+                <th>溢价率</th>
+                <th>ETF涨幅</th>
+                <th>前日溢价</th>
+                <th>KRW/HKD</th>
+              </tr>
+            </thead>
+            <tbody id="historyBody">
+              <tr><td colspan="9" class="placeholder">等待数据…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <template id="pairTemplate">
+      <article class="card pair-card">
+        <header class="pair-head">
+          <div>
+            <p class="k pair-name"></p>
+            <h2 class="pair-symbols"></h2>
+          </div>
+          <div class="pair-score">
+            <span class="score-label">溢价率</span>
+            <div class="score big"></div>
+          </div>
+        </header>
+        <div class="spark-wrap">
+          <canvas class="sparkline" height="150"></canvas>
+        </div>
+        <div class="chips">
+          <div class="chip"><span>ETF 现价</span><strong class="etf-price"></strong></div>
+          <div class="chip"><span>正股现价</span><strong class="stock-price"></strong></div>
+          <div class="chip"><span>NAV (HKD)</span><strong class="nav-hkd"></strong></div>
+          <div class="chip"><span>ETF 今日涨幅</span><strong class="market-ret"></strong></div>
+          <div class="chip"><span>正股当日×2</span><strong class="under-double"></strong></div>
+          <div class="chip"><span>溢价来源</span><strong class="premium-source small"></strong></div>
+        </div>
+      </article>
+    </template>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
